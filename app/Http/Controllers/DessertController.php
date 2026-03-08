@@ -12,19 +12,17 @@ class DessertController extends Controller
     // ======================
     public function index(Request $request)
     {
-        $dessert = Dessert::all();
+        $desserts = Dessert::all();
 
-        // ถ้าเรียกผ่าน API
         if ($request->is('api/*')) {
-            return response()->json($dessert, 200);
+            return response()->json($desserts, 200);
         }
 
-        // ถ้าเรียกผ่าน Web
-        return view('dessert.index', compact('dessert'));
+        return view('dessert.index', compact('desserts'));
     }
 
     // ======================
-    // CREATE (WEB เท่านั้น)
+    // CREATE
     // ======================
     public function create()
     {
@@ -78,7 +76,7 @@ class DessertController extends Controller
     }
 
     // ======================
-    // EDIT (WEB เท่านั้น)
+    // EDIT
     // ======================
     public function edit(Dessert $dessert)
     {

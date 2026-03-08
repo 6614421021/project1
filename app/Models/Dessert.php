@@ -24,7 +24,7 @@ class Dessert extends Model
         'image',
         'production_date',
         'expiry_date',
-        'origin',
+        'origin'
     ];
 
     protected $casts = [
@@ -33,6 +33,6 @@ class Dessert extends Model
         'calories' => 'integer',
         'is_available' => 'boolean',
         'production_date' => 'date',
-        'expiry_date' => 'date',
+        'expiry_date' => 'date'
     ];
 }
